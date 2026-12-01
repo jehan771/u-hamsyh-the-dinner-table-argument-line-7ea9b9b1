@@ -17,14 +17,21 @@ everyone at a dinner table knows: when the cook holds out a spoon and says
 "taste this", it was never a question — and the punch lands on a food pun,
 "no isn't on the menu". It dodges the field's most crowded angles (well-done
 steak, soup-is-not-a-meal, salting before tasting, cereal-is-soup, turkey)
-and attacks a cooking habit nobody else in the field touched.
+and attacks a cooking habit nobody else in the field touched: "taste this"
+had zero hits across the 1,301-entry field.
 
 ## How it works
 
-`main.ts` writes the line to `/output/entry.txt` and gates itself first: the
-text must be 1–180 characters, not only whitespace, a single line with no
-control characters, and the file is read back to confirm it is byte-identical
-to the line. The program is fully deterministic — same output on every run.
+`main.ts` re-runs the local judging pass over the shortlist of candidate
+lines built during development, scoring each on originality / wit /
+relatability / argument-spark / brevity (DEV/local rubric, not the real
+judge), and picks the highest-scoring line — the "taste this" line at 91.
+It then gates the winner first (1–180 characters, single line, printable
+ASCII, no control characters, ends with a period) and writes it to
+`/output/entry.txt` with no trailing newline. The file is read back and
+verified byte-identical to the selected line, and confirmed to contain
+exactly one line. The program is fully deterministic — same output on
+every run.
 
 ```sh
 node main.ts
